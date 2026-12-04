@@ -63,87 +63,14 @@ func main() {
 			if !viewTodos(todos) {
 				break
 			}
-			for {
-				fmt.Println("Which todo number do you want to delete?")
-
-				if !scanner.Scan() {
-					break
-				}
-
-				input = scanner.Text()
-				if err := scanner.Err(); err != nil {
-					fmt.Println("Error reading input:", err)
-				}
-				if input == "" {
-					continue
-				} else {
-					number, err := strconv.Atoi(input)
-					if err != nil {
-						fmt.Println("Try again with interger.")
-						continue
-					}
-
-					if number < 1 || number > len(todos) {
-						fmt.Println("Invalid todo number")
-						continue
-					}
-
-					todos = append(todos[:(number-1)], todos[number:]...)
-					break
-
-				}
-			}
-			if err := scanner.Err(); err != nil {
-				fmt.Println("Error reading input:", err)
-			}
+			todos = deleteTodo(todos, scanner)
 			viewTodos(todos)
 		case 4: // Edit todo
 			if !viewTodos(todos) {
 				break
 			}
-			for {
-				fmt.Println("Which todo number do you want to edit?")
 
-				if !scanner.Scan() {
-					break
-				}
-
-				input = scanner.Text()
-				if input == "" {
-					continue
-				} else {
-					number, err = strconv.Atoi(input)
-					if err != nil {
-						fmt.Println("Try again with interger.")
-						continue
-					}
-
-					if number < 1 || number > len(todos) {
-						fmt.Println("Invalid todo number")
-						continue
-					}
-				}
-
-				fmt.Println("Enter the new todo:")
-				if !scanner.Scan() {
-					break
-				}
-
-				input = scanner.Text()
-
-				if input == "" {
-					continue
-				}
-
-				todos[number-1] = input
-				break
-
-			}
-
-			if err := scanner.Err(); err != nil {
-				fmt.Println("Error reading input:", err)
-			}
-
+			todos = editTodo(todos, scanner)
 			viewTodos(todos)
 
 		case 5:
@@ -190,4 +117,77 @@ func addTodo(todos []string, scanner *bufio.Scanner) []string {
 	}
 	return todos
 
+}
+
+func deleteTodo(todos []string, scanner *bufio.Scanner) []string {
+	for {
+		fmt.Println("Which todo number do you want to delete?")
+
+		if !scanner.Scan() {
+			break
+		}
+
+		input := scanner.Text()
+		if err := scanner.Err(); err != nil {
+			fmt.Println("Error reading input:", err)
+		}
+		if input == "" {
+			continue
+		} else {
+			number, err := strconv.Atoi(input)
+			if err != nil {
+				fmt.Println("Try again with interger.")
+				continue
+			}
+
+			if number < 1 || number > len(todos) {
+				fmt.Println("Invalid todo number")
+				continue
+			}
+
+			todos = append(todos[:(number-1)], todos[number:]...)
+			break
+
+		}
+	}
+	return todos
+}
+
+func editTodo(todos []string, scanner *bufio.Scanner) []string {
+	for {
+			fmt.Println("Which todo number do you want to edit?")
+			var number int
+			var err error
+			if !scanner.Scan() {
+				break
+			}
+			input := scanner.Text()
+			if input == "" {
+				continue
+			} else {
+				number, err = strconv.Atoi(input)
+				if err != nil {
+					fmt.Println("Try again with interger.")
+					continue
+				}
+				if number < 1 || number > len(todos) {
+					fmt.Println("Invalid todo number")
+					continue
+				}
+			}
+			fmt.Println("Enter the new todo:")
+			if !scanner.Scan() {
+				break
+			}
+			input = scanner.Text()
+			if input == "" {
+				continue
+			}
+			todos[number-1] = input // at this step
+			break
+		}
+		if err := scanner.Err(); err != nil {
+			fmt.Println("Error reading input:", err)
+		}
+		return todos
 }
