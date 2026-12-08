@@ -33,9 +33,6 @@ func main() {
 
 		input = scanner.Text()
 
-		if err := scanner.Err(); err != nil {
-			fmt.Println("Error reading input:", err)
-		}
 		if input == "" {
 			continue
 		} else {
@@ -80,6 +77,9 @@ func main() {
 			break
 		}
 
+	}
+	if err := scanner.Err(); err != nil {
+		fmt.Println("Error reading input:", err)
 	}
 
 }
@@ -128,9 +128,6 @@ func deleteTodo(todos []string, scanner *bufio.Scanner) []string {
 		}
 
 		input := scanner.Text()
-		if err := scanner.Err(); err != nil {
-			fmt.Println("Error reading input:", err)
-		}
 		if input == "" {
 			continue
 		} else {
@@ -155,39 +152,36 @@ func deleteTodo(todos []string, scanner *bufio.Scanner) []string {
 
 func editTodo(todos []string, scanner *bufio.Scanner) []string {
 	for {
-			fmt.Println("Which todo number do you want to edit?")
-			var number int
-			var err error
-			if !scanner.Scan() {
-				break
-			}
-			input := scanner.Text()
-			if input == "" {
-				continue
-			} else {
-				number, err = strconv.Atoi(input)
-				if err != nil {
-					fmt.Println("Try again with interger.")
-					continue
-				}
-				if number < 1 || number > len(todos) {
-					fmt.Println("Invalid todo number")
-					continue
-				}
-			}
-			fmt.Println("Enter the new todo:")
-			if !scanner.Scan() {
-				break
-			}
-			input = scanner.Text()
-			if input == "" {
-				continue
-			}
-			todos[number-1] = input // at this step
+		fmt.Println("Which todo number do you want to edit?")
+		var number int
+		var err error
+		if !scanner.Scan() {
 			break
 		}
-		if err := scanner.Err(); err != nil {
-			fmt.Println("Error reading input:", err)
+		input := scanner.Text()
+		if input == "" {
+			continue
+		} else {
+			number, err = strconv.Atoi(input)
+			if err != nil {
+				fmt.Println("Try again with interger.")
+				continue
+			}
+			if number < 1 || number > len(todos) {
+				fmt.Println("Invalid todo number")
+				continue
+			}
 		}
-		return todos
+		fmt.Println("Enter the new todo:")
+		if !scanner.Scan() {
+			break
+		}
+		input = scanner.Text()
+		if input == "" {
+			continue
+		}
+		todos[number-1] = input
+		break
+	}
+	return todos
 }
