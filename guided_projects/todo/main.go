@@ -7,11 +7,16 @@ import (
 	"strconv"
 )
 
+type Todo struct {
+	Title     string
+	Completed bool
+}
+
 func main() {
 	fmt.Println("My Todo List")
 
 	var input string
-	var todos []string
+	todos := []Todo{}
 	var number int
 	var err error
 	scanner := bufio.NewScanner(os.Stdin)
@@ -84,7 +89,7 @@ func main() {
 
 }
 
-func viewTodos(todos []string) bool {
+func viewTodos(todos []Todo) bool {
 	if len(todos) < 1 {
 		fmt.Println("You got no todo!")
 		return false
@@ -92,12 +97,12 @@ func viewTodos(todos []string) bool {
 	fmt.Println("You have", len(todos), "todos")
 	fmt.Println("Todos:")
 	for i, todo := range todos {
-		fmt.Println(i+1, todo)
+		fmt.Println(i+1, todo.Title)
 	}
 	return true
 }
 
-func addTodo(todos []string, scanner *bufio.Scanner) []string {
+func addTodo(todos []Todo, scanner *bufio.Scanner) []Todo {
 	for {
 		fmt.Println("Enter a todo: ")
 
@@ -109,17 +114,19 @@ func addTodo(todos []string, scanner *bufio.Scanner) []string {
 
 		if input == "" {
 			continue
-		} else if input == "done" {
-			break
-		} else {
-			todos = append(todos, input)
 		}
+		if input == "done" {
+			break
+		}
+
+		todos = append(todos, Todo{Title: input})
+
 	}
 	return todos
 
 }
 
-func deleteTodo(todos []string, scanner *bufio.Scanner) []string {
+func deleteTodo(todos []Todo, scanner *bufio.Scanner) []Todo {
 	for {
 		fmt.Println("Which todo number do you want to delete?")
 
@@ -150,7 +157,7 @@ func deleteTodo(todos []string, scanner *bufio.Scanner) []string {
 	return todos
 }
 
-func editTodo(todos []string, scanner *bufio.Scanner) []string {
+func editTodo(todos []Todo, scanner *bufio.Scanner) []Todo {
 	for {
 		fmt.Println("Which todo number do you want to edit?")
 		var number int
@@ -180,7 +187,8 @@ func editTodo(todos []string, scanner *bufio.Scanner) []string {
 		if input == "" {
 			continue
 		}
-		todos[number-1] = input
+		todos[number-1].Title = input
+		todos[number-1].Completed = false
 		break
 	}
 	return todos
